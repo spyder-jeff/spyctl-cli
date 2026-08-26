@@ -26,7 +26,7 @@ def handle_delete_notif_tmpl(name_or_id):
     Handles the deletion of a notification template.
     """
     ctx = cfg.get_current_context()
-    params = {"name_or_uid_contains": name_or_id}
+    params = {"name_or_uid_contains": name_or_id, "page_size": -1}
     templates, _ = get_notification_templates(*ctx.get_api_data(), **params)
     if len(templates) == 0:
         cli.err_exit(f"No notification templates matching '{name_or_id}'.")

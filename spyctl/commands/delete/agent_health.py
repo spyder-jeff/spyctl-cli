@@ -28,7 +28,7 @@ def delete_agent_health_notification_settings_cmd(name_or_id, yes=False):
 def handle_delete_agent_health_notification_settings(name_or_id):
     """Handle the deletion of agent health notification settings."""
     ctx = cfg.get_current_context()
-    params = {"name_or_uid_contains": name_or_id}
+    params = {"name_or_uid_contains": name_or_id, "page_size": -1}
     agent_health_notification_settings, _ = get_agent_health_notification_settings_list(
         *ctx.get_api_data(), **params
     )

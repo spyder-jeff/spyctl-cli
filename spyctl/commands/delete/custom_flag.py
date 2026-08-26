@@ -30,7 +30,7 @@ def handle_delete_custom_flag(name_or_uid):
         None
     """
     ctx = cfg.get_current_context()
-    params = {"name_or_uid_contains": name_or_uid}
+    params = {"name_or_uid_contains": name_or_uid, "page_size": -1}
     custom_flags, _ = get_custom_flags(*ctx.get_api_data(), **params)
     if len(custom_flags) == 0:
         cli.err_exit(f"No custom flags matching name_or_uid '{name_or_uid}'")

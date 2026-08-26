@@ -26,7 +26,7 @@ def handle_delete_notif_tgt(name_or_id):
     Handles the deletion of a notification target.
     """
     ctx = cfg.get_current_context()
-    params = {"name_or_uid_contains": name_or_id}
+    params = {"name_or_uid_contains": name_or_id, "page_size": -1}
     targets, _ = get_notification_targets(*ctx.get_api_data(), **params)
     if len(targets) == 0:
         cli.err_exit(f"No notification targets matching '{name_or_id}'.")

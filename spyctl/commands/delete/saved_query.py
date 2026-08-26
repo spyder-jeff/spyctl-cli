@@ -35,7 +35,7 @@ def handle_delete_saved_query(name_or_uid):
         None
     """
     ctx = cfg.get_current_context()
-    params = {"name_or_uid_contains": name_or_uid}
+    params = {"name_or_uid_contains": name_or_uid, "page_size": -1}
     queries, _ = get_saved_queries(*ctx.get_api_data(), **params)
     if len(queries) == 0:
         cli.err_exit(f"No saved queries matching name_or_uid '{name_or_uid}'")

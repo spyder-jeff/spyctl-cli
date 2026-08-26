@@ -251,6 +251,7 @@ def handle_edit_agent_health_notification(name_or_id):
     ctx = cfg.get_current_context()
     params = {
         "name_or_uid_contains": name_or_id,
+        "page_size": -1,
     }
     agent_health_notification_settings, _ = get_agent_health_notification_settings_list(
         *ctx.get_api_data(), **params
@@ -288,6 +289,7 @@ def handle_edit_custom_flag(name_or_id):
     ctx = cfg.get_current_context()
     params = {
         "name_or_uid_contains": name_or_id,
+        "page_size": -1,
     }
     custom_flags, _ = get_custom_flags(*ctx.get_api_data(), **params)
     if len(custom_flags) > 1:
@@ -320,6 +322,7 @@ def handle_edit_notif_tgt(name_or_id):
     ctx = cfg.get_current_context()
     params = {
         "name_or_uid_contains": name_or_id,
+        "page_size": -1,
         "include_target_data": True,
     }
     targets, _ = get_notification_targets(*ctx.get_api_data(), **params)
@@ -353,6 +356,7 @@ def handle_edit_notif_tmpl(name_or_id):
     ctx = cfg.get_current_context()
     params = {
         "name_or_uid_contains": name_or_id,
+        "page_size": -1,
     }
     templates, _ = get_notification_templates(*ctx.get_api_data(), **params)
     if len(templates) > 1:
@@ -386,6 +390,7 @@ def handle_edit_saved_query(name_or_id):
     ctx = cfg.get_current_context()
     params = {
         "name_or_uid_contains": name_or_id,
+        "page_size": -1,
     }
     saved_queries, _ = get_saved_queries(*ctx.get_api_data(), **params)
     if len(saved_queries) > 1:
